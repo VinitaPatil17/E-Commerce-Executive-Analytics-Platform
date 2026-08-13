@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>E-Commerce Executive Analytics Platform</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  :root{
+    --navy:#132540; --navy2:#1f3a5f; --coral:#e0674b; --green:#2f9e6e;
+    --bg:#f5f6f8; --card:#ffffff; --line:#e3e6eb; --text:#1c2530; --muted:#6b7686;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--bg);font-family:'Segoe UI',Helvetica,Arial,sans-serif;color:var(--text);}
+  .topbar{background:var(--navy);color:#fff;padding:22px 32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;}
+  .topbar h1{margin:0;font-size:20px;font-weight:700;}
+  .topbar p{margin:2px 0 0;font-size:12.5px;color:#aebbcf;}
+  .badge{background:var(--green);color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;}
+  .wrap{max-width:1280px;margin:0 auto;padding:24px 24px 60px;}
+  .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:22px;}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;position:relative;}
+  .kpi::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--navy2);}
+  .kpi.alert::before{background:var(--coral);}
+  .kpi .label{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;font-weight:600;}
+  .kpi .value{font-size:24px;font-weight:800;margin-top:6px;color:var(--navy);}
+  .kpi.alert .value{color:var(--coral);}
+  .kpi .sub{font-size:11.5px;color:var(--muted);margin-top:4px;}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:16px;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px 8px;}
+  .card h3{margin:0 0 2px;font-size:14.5px;font-weight:700;color:var(--navy);}
+  .card .desc{font-size:11.5px;color:var(--muted);margin-bottom:10px;}
+  canvas{max-height:230px;}
+  .insight-bar{background:var(--navy);color:#fff;border-radius:10px;padding:16px 20px;margin:18px 0;display:flex;gap:16px;align-items:flex-start;}
+  .insight-bar b{color:#ffb199;}
+  .insight-bar p{margin:0;font-size:13px;line-height:1.5;color:#dfe6f0;}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;}
+  th{text-align:left;color:var(--muted);font-weight:600;padding:6px 8px;border-bottom:2px solid var(--line);}
+  td{padding:6px 8px;border-bottom:1px solid var(--line);}
+  tr:hover td{background:#fafbfc;}
+  .neg{color:var(--coral);font-weight:700;}
+  .pos{color:var(--green);font-weight:700;}
+  .footer-note{font-size:11px;color:var(--muted);text-align:center;margin-top:28px;}
+  @media(max-width:1000px){.kpis{grid-template-columns:repeat(2,1fr);}.grid,.grid3{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div>
+    <h1>E-Commerce Executive Analytics Platform</h1>
+    <p>Global Superstore dataset · 51,290 order lines · 25,728 orders · 17,415 customers · 2012–2015 · 165 countries</p>
+  </div>
+  <span class="badge">11.6% PROFIT MARGIN</span>
+</div>
+
+<div class="wrap">
+
+  <div class="kpis">
+    <div class="kpi">
+      <div class="label">Total Sales</div>
+      <div class="value">$12.64M</div>
+      <div class="sub">25,728 orders · 4 years</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Total Profit</div>
+      <div class="value">$1.47M</div>
+      <div class="sub">11.6% overall margin</div>
+    </div>
+    <div class="kpi">
+      <div class="label">Avg Order Value</div>
+      <div class="value">$491</div>
+      <div class="sub">across all segments</div>
+    </div>
+    <div class="kpi alert">
+      <div class="label">Loss-Making Line Items</div>
+      <div class="value">24.5%</div>
+      <div class="sub">-$921K profit impact</div>
+    </div>
+    <div class="kpi alert">
+      <div class="label">Worst Discount Tier Margin</div>
+      <div class="value">-74.1%</div>
+      <div class="sub">on 40%+ discounted items</div>
+    </div>
+  </div>
+
+  <div class="insight-bar">
+    <div class="icon">💡</div>
+    <p><b>Key finding:</b> Discounting is the single biggest driver of unprofitability. Full-price items carry a healthy 25.3% margin, but anything discounted above 40% swings to a <b>-74.1% margin</b> — meaning the business loses 74 cents for every dollar of sales on its most heavily discounted products. Tables (Furniture) and several Technology sub-categories are structurally unprofitable even before discounting is considered.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>Sales & Profit Trend (2012–2015)</h3>
+      <div class="desc">Steady growth — sales nearly doubled, profit margin held stable</div>
+      <canvas id="chartTrend"></canvas>
+    </div>
+    <div class="card">
+      <h3>Discount Level vs. Profit Margin</h3>
+      <div class="desc">The clearest lever in the entire dataset</div>
+      <canvas id="chartDiscount"></canvas>
+    </div>
+  </div>
+
+  <div class="grid3">
+    <div class="card">
+      <h3>Customer Segment Value</h3>
+      <div class="desc">Consumer drives most profit; margins are near-identical across segments</div>
+      <canvas id="chartSegment"></canvas>
+    </div>
+    <div class="card">
+      <h3>Shipping Mode vs. Margin</h3>
+      <div class="desc">Faster shipping does NOT hurt margin — cost is absorbed evenly</div>
+      <canvas id="chartShipping"></canvas>
+    </div>
+    <div class="card">
+      <h3>Loss-Making vs. Profitable Lines</h3>
+      <div class="desc">1 in 4 transactions actively lose money</div>
+      <canvas id="chartLoss"></canvas>
+    </div>
+  </div>
+
+  <div class="grid" style="margin-top:16px;">
+    <div class="card">
+      <h3>Worst-Margin Sub-Categories</h3>
+      <div class="desc">Candidates for re-pricing or discount-policy review</div>
+      <table>
+        <tr><th>Sub-Category</th><th>Category</th><th>Sales</th><th>Profit</th><th>Margin</th></tr>
+        <tr><td>Tables</td><td>Furniture</td><td>$757,042</td><td class="neg">-$64,083</td><td class="neg">-8.5%</td></tr>
+        <tr><td>Machines</td><td>Technology</td><td>$779,060</td><td class="pos">$58,868</td><td>7.6%</td></tr>
+        <tr><td>Supplies</td><td>Office Supplies</td><td>$242,811</td><td class="pos">$22,559</td><td>9.3%</td></tr>
+        <tr><td>Fasteners</td><td>Office Supplies</td><td>$89,495</td><td class="pos">$13,844</td><td>15.5%</td></tr>
+        <tr><td>Furnishings</td><td>Furniture</td><td>$385,156</td><td class="pos">$46,845</td><td>12.2%</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <h3>Loss-Making Regions</h3>
+      <div class="desc">Three regions are net-negative on profit</div>
+      <table>
+        <tr><th>Region</th><th>Market</th><th>Sales</th><th>Profit</th><th>Margin</th></tr>
+        <tr><td>Central Asia</td><td>Asia Pacific</td><td>$19,311</td><td class="neg">-$7,282</td><td class="neg">-37.7%</td></tr>
+        <tr><td>Western Africa</td><td>Africa</td><td>$173,879</td><td class="neg">-$50,408</td><td class="neg">-29.0%</td></tr>
+        <tr><td>Western Asia</td><td>Asia Pacific</td><td>$317,107</td><td class="neg">-$53,922</td><td class="neg">-17.0%</td></tr>
+        <tr><td>South America</td><td>LATAM</td><td>$617,224</td><td class="pos">$28,091</td><td>4.6%</td></tr>
+        <tr><td>Canada</td><td>USCA</td><td>$66,928</td><td class="pos">$17,817</td><td>26.6%</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="footer-note">E-Commerce Executive Analytics Platform · Built with Python (pandas), SQL (SQLite), and this dashboard · Data: Global Superstore (51,290 order lines, 2012–2015)</div>
+</div>
+
+<script>
+Chart.defaults.font.family="'Segoe UI',Helvetica,Arial,sans-serif";
+Chart.defaults.font.size=11;
+Chart.defaults.color='#4a5568';
+const navy='#1f3a5f', coral='#e0674b', green='#2f9e6e', navy2='#3d6693', grey='#c7cdd6';
+
+new Chart(document.getElementById('chartTrend'), {
+  data:{
+    labels:['2012','2013','2014','2015'],
+    datasets:[
+      {type:'bar', label:'Sales', data:[2259451,2677439,3405746,4299866], backgroundColor:navy, yAxisID:'y', borderRadius:4},
+      {type:'line', label:'Profit', data:[248941,307415,406935,504166], borderColor:coral, backgroundColor:coral, yAxisID:'y1', tension:.3, pointRadius:5, borderWidth:2.5}
+    ]
+  },
+  options:{
+    scales:{
+      y:{position:'left', ticks:{callback:v=>'$'+(v/1e6).toFixed(1)+'M'}},
+      y1:{position:'right', grid:{drawOnChartArea:false}, ticks:{callback:v=>'$'+(v/1e3).toFixed(0)+'K'}}
+    },
+    plugins:{legend:{position:'bottom'}}
+  }
+});
+
+new Chart(document.getElementById('chartDiscount'), {
+  type:'bar',
+  data:{labels:['0%\n(no discount)','1-20%','21-40%','40%+'],
+    datasets:[{data:[25.3,13.7,-17.3,-74.1], backgroundColor:[green,green,coral,coral], borderRadius:4}]},
+  options:{plugins:{legend:{display:false}}, scales:{y:{ticks:{callback:v=>v+'%'}}}}
+});
+
+new Chart(document.getElementById('chartSegment'), {
+  type:'bar',
+  data:{labels:['Consumer','Corporate','Home Office'],
+    datasets:[{label:'Profit ($)', data:[749240,441208,277009], backgroundColor:navy2, borderRadius:4}]},
+  options:{plugins:{legend:{display:false}}, scales:{y:{ticks:{callback:v=>'$'+(v/1000)+'K'}}}}
+});
+
+new Chart(document.getElementById('chartShipping'), {
+  type:'bar',
+  data:{labels:['Standard Class','Same Day','Second Class','First Class'],
+    datasets:[{data:[11.75,11.42,11.40,11.37], backgroundColor:navy2, borderRadius:4}]},
+  options:{plugins:{legend:{display:false}}, scales:{y:{min:10,max:13,ticks:{callback:v=>v+'%'}}}}
+});
+
+new Chart(document.getElementById('chartLoss'), {
+  type:'doughnut',
+  data:{labels:['Profitable (75.5%)','Loss-making (24.5%)'],
+    datasets:[{data:[75.5,24.5], backgroundColor:[green,coral]}]},
+  options:{plugins:{legend:{position:'bottom'}}}
+});
+</script>
+</body>
+</html>
